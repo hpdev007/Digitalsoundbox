@@ -105,14 +105,31 @@ img { display: block; width: 100%; }
 .why-grid h3 { font:400 24px "Manrope",sans-serif; margin:70px 0 12px; }
 .why-grid p { color:rgba(255,255,255,.62); line-height:1.6; font-size:13px; }
 
-.contact { height:650px; position:relative; overflow:hidden; }
-.contact > img { height:100%; object-fit:cover; }
-.contact-shade { position:absolute; inset:0; background:linear-gradient(90deg,rgba(4,10,8,.9),rgba(4,10,8,.2)); }
-.contact-inner { position:absolute; left:8.5vw; top:50%; transform:translateY(-50%); }
-.contact-inner h2 { font:300 clamp(48px,6vw,82px)/1 "Manrope",sans-serif; letter-spacing:-.055em; margin:18px 0 12px; }
-.contact-inner > p:not(.section-label) { font-size:18px; color:rgba(255,255,255,.72); }
-.contact-actions { display:flex; align-items:center; gap:28px; margin-top:36px; }
-.text-link { border-bottom:1px solid rgba(255,255,255,.5); padding-bottom:5px; font-size:13px; }
+.contact { min-height:780px; background:#10202a; display:grid; grid-template-columns:minmax(0,1.08fr) minmax(420px,.92fr); gap:56px; align-items:center; padding:82px 5vw; color:#f5f6f1; }
+.contact-copy h2 { font:500 clamp(58px,6.4vw,92px)/.92 "Manrope",sans-serif; letter-spacing:-.065em; margin:18px 0 48px; }
+.contact-copy h2 em { color:#d8dcc9; font-family:"Instrument Serif",Georgia,serif; font-weight:400; }
+.enquiry-form { display:grid; grid-template-columns:1fr 1fr; gap:20px 22px; max-width:620px; }
+.enquiry-form label { display:flex; flex-direction:column; gap:8px; }
+.enquiry-form label span { color:#b1bcae; text-transform:uppercase; letter-spacing:.16em; font-size:9px; font-weight:700; }
+.enquiry-form input,.enquiry-form select,.enquiry-form textarea { width:100%; border:0; border-bottom:1px solid rgba(255,255,255,.14); border-radius:0; background:transparent; color:#f5f6f1; padding:10px 0 14px; font:400 13px "DM Sans",sans-serif; outline:none; resize:none; }
+.enquiry-form select option { background:#10202a; }
+.enquiry-form input:focus,.enquiry-form select:focus,.enquiry-form textarea:focus { border-bottom-color:#d6c65c; }
+.enquiry-form input::placeholder,.enquiry-form textarea::placeholder { color:rgba(255,255,255,.38); }
+.message-field { grid-column:1/-1; }
+.submit-enquiry { grid-column:1/-1; height:58px; border:0; border-radius:999px; background:#f7f7f2; color:#101712; font:700 13px "DM Sans",sans-serif; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:16px; margin-top:8px; }
+.submit-enquiry span { font-size:18px; }
+.submit-enquiry:hover { background:#d9d7ba; }
+.contact-panel { display:flex; flex-direction:column; gap:14px; }
+.phone-card { min-height:112px; background:#f2b51e; color:#101712; border-radius:18px; padding:22px 24px; display:flex; align-items:center; justify-content:space-between; }
+.phone-card span { display:flex; flex-direction:column; gap:5px; }
+.phone-card small { text-transform:uppercase; letter-spacing:.15em; font-size:9px; font-weight:800; }
+.phone-card strong { font:800 28px "Manrope",sans-serif; }
+.phone-card b { width:46px; height:46px; border-radius:50%; background:#101712; color:#f2b51e; display:grid; place-items:center; font-size:20px; }
+.map-card { height:390px; border-radius:18px; overflow:hidden; position:relative; background:#20303a; }
+.map-card iframe { width:100%; height:100%; border:0; filter:grayscale(.2) contrast(.92) brightness(.72); }
+.map-address { position:absolute; left:16px; right:16px; bottom:16px; min-height:86px; border-radius:12px; background:rgba(14,23,32,.94); display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 16px; }
+.map-address p { max-width:480px; margin:0; font-size:11px; line-height:1.55; color:rgba(255,255,255,.82); }
+.map-address a { flex:none; color:#f2b51e; font-size:11px; font-weight:700; }
 
 footer { height:120px; background:#050806; display:flex; align-items:center; justify-content:space-between; padding:0 4.5vw; color:rgba(255,255,255,.55); font-size:12px; }
 
@@ -147,8 +164,13 @@ footer { height:120px; background:#050806; display:flex; align-items:center; jus
   .why-grid article:nth-child(2) { border-right:0; }
   .why-grid article:nth-child(-n+2) { border-bottom:1px solid var(--line); }
   .why-grid article:nth-child(3) { padding-left:0; }
-  .contact-inner { left:20px; right:20px; }
-  .contact-inner h2 { font-size:48px; }
-  .contact-actions { align-items:flex-start; flex-direction:column; gap:20px; }
+  .contact { grid-template-columns:1fr; gap:38px; padding:76px 20px; }
+  .contact-copy h2 { font-size:52px; }
+  .enquiry-form { grid-template-columns:1fr; }
+  .message-field,.submit-enquiry { grid-column:1; }
+  .contact-panel { margin-top:4px; }
+  .phone-card strong { font-size:22px; }
+  .map-card { height:360px; }
+  .map-address { align-items:flex-start; flex-direction:column; }
   footer { height:auto; min-height:180px; align-items:flex-start; flex-direction:column; justify-content:center; gap:10px; padding:30px 20px; }
 }

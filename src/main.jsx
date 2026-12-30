@@ -42,6 +42,21 @@ function Logo({ light = false }) {
 }
 
 function App() {
+  function submitEnquiry(event) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const details = [
+      "Hello Digital Sound Box",
+      `Name: ${form.get("name")}`,
+      `Phone: ${form.get("phone")}`,
+      `Email: ${form.get("email") || "-"}`,
+      `Interested in: ${form.get("service")}`,
+      `Room size: ${form.get("room") || "-"}`,
+      `Message: ${form.get("message") || "-"}`,
+    ].join("\n");
+    window.open(`https://wa.me/919898044705?text=${encodeURIComponent(details)}`, "_blank", "noopener,noreferrer");
+  }
+
   return (
     <main id="top">
       <header className="nav">
@@ -164,18 +179,67 @@ function App() {
       </section>
 
       <section className="contact" id="contact">
-        <img src="/projector.jpg" alt="" />
-        <div className="contact-shade" />
-        <div className="contact-inner">
-          <p className="section-label">Start a conversation</p>
-          <h2>Solve it at the design stage.</h2>
-          <p>Discuss your home theatre project.</p>
-          <div className="contact-actions">
-            <a className="button" href={`tel:${phone}`}>+91 98980 44705</a>
-            <a className="text-link" href={`mailto:${email}`}>{email}</a>
-            <a className="text-link" href="https://wa.me/919898044705" target="_blank" rel="noreferrer">WhatsApp ↗</a>
-          </div>
+        <div className="contact-copy">
+          <p className="section-label">Start your room</p>
+          <h2>Let's talk<br /><em>about your room.</em></h2>
+
+          <form className="enquiry-form" onSubmit={submitEnquiry}>
+            <label>
+              <span>Your name *</span>
+              <input name="name" type="text" placeholder="Full name" required />
+            </label>
+            <label>
+              <span>Phone *</span>
+              <input name="phone" type="tel" placeholder="+91" required />
+            </label>
+            <label>
+              <span>Email</span>
+              <input name="email" type="email" placeholder="Optional" />
+            </label>
+            <label>
+              <span>Interested in</span>
+              <select name="service" defaultValue="Home Theatre">
+                <option>Home Theatre</option>
+                <option>Acoustic Design</option>
+                <option>AV System Design</option>
+                <option>Automation & Security</option>
+                <option>Project Consultation</option>
+              </select>
+            </label>
+            <label>
+              <span>Room</span>
+              <input name="room" type="text" placeholder="eg. Living room 14 x 18 ft" />
+            </label>
+            <label className="message-field">
+              <span>Tell us more</span>
+              <textarea name="message" rows="3" placeholder="What would you love to watch, play or listen to?" />
+            </label>
+            <button className="submit-enquiry" type="submit">Send enquiry <span>→</span></button>
+          </form>
         </div>
+
+        <aside className="contact-panel">
+          <a className="phone-card" href={`tel:${phone}`}>
+            <span>
+              <small>Call Kinjal Shah</small>
+              <strong>+91 98980 44705</strong>
+            </span>
+            <b aria-hidden="true">☎</b>
+          </a>
+
+          <div className="map-card">
+            <iframe
+              title="Digital Sound Box location"
+              src="https://maps.google.com/maps?q=C%2F238%2C%20Yogi%20Nagar%2C%20Piya%20Cinema%20Crossing%2C%20Gotri%2C%20Vadodara%2C%20Gujarat&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+            <div className="map-address">
+              <p>C/238, Yogi Nagar Township, Piya Cinema Crossing, Behind Sev Hospital, beside Akshar Pavilion, Gotri, Vadodara</p>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=C%2F238%2C%20Yogi%20Nagar%2C%20Piya%20Cinema%20Crossing%2C%20Gotri%2C%20Vadodara" target="_blank" rel="noreferrer">Directions ↗</a>
+            </div>
+          </div>
+        </aside>
       </section>
 
       <footer>
