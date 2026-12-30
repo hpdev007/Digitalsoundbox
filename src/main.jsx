@@ -36,8 +36,7 @@ const process = [
 function Logo({ light = false }) {
   return (
     <a className={`brand ${light ? "brand-light" : ""}`} href="#top" aria-label="Digital Sound Box home">
-      <img src="/logo.png" alt="" />
-      <span>DIGITAL SOUND BOX</span>
+      <img src="/logo.png" alt="Digital Sound Box - Home Entertainment Solutions" />
     </a>
   );
 }
